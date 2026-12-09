@@ -1,0 +1,23 @@
+@EndUserText.label : 'Sales Order Header'
+@AbapCatalog.enhancement.category : #NOT_EXTENSIBLE
+@AbapCatalog.tableCategory : #TRANSPARENT
+@AbapCatalog.deliveryClass : #A
+@AbapCatalog.dataMaintenance : #ALLOWED
+define table zsales_order {
+
+  key client        : abap.clnt not null;
+  key order_id      : zde_order_id not null;
+  @AbapCatalog.foreignKey.screenCheck : false
+  customer_id       : zde_cust_id not null
+    with foreign key [0..*,1] zcustomer
+      where client = zsales_order.client
+        and customer_id = zsales_order.customer_id;
+  order_date        : zde_order_date;
+  @Semantics.amount.currencyCode : 'zsales_order.currency'
+  total_amount      : zde_total_amt;
+  currency          : waers;
+  order_status      : zde_order_status;
+  created_by        : ernam;
+  created_on        : zde_created_on;
+
+}

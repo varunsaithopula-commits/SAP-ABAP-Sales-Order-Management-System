@@ -1,0 +1,29 @@
+@EndUserText.label : 'Sales Order Items'
+@AbapCatalog.enhancement.category : #NOT_EXTENSIBLE
+@AbapCatalog.tableCategory : #TRANSPARENT
+@AbapCatalog.deliveryClass : #A
+@AbapCatalog.dataMaintenance : #ALLOWED
+define table zsales_item {
+
+  key client        : abap.clnt not null;
+  @AbapCatalog.foreignKey.screenCheck : false
+  key order_id      : zde_order_id not null
+    with foreign key [1..*,1] zsales_order
+      where client = zsales_item.client
+        and order_id = zsales_item.order_id;
+  key item_number   : zde_item_no not null;
+  @AbapCatalog.foreignKey.screenCheck : false
+  product_id        : zde_prod_id not null
+    with foreign key [0..*,1] zproduct
+      where client = zsales_item.client
+        and product_id = zsales_item.product_id;
+  @Semantics.quantity.unitOfMeasure : 'zsales_item.unit'
+  quantity          : zde_order_qty;
+  unit              : meins;
+  @Semantics.amount.currencyCode : 'zsales_item.currency'
+  unit_price        : zde_price;
+  @Semantics.amount.currencyCode : 'zsales_item.currency'
+  item_total        : zde_item_total;
+  currency          : waers;
+
+}

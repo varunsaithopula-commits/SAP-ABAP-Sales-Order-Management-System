@@ -1,0 +1,24 @@
+# OS & Editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+*~
+
+# Eclipse / ADT local metadata & credentials
+.metadata/
+.settings/
+*.prefs
+*.log
+*.tmp
+*.bak
+
+# SAP connection / credential files (never commit)
+*.sap
+saplogon.ini
+SapLogonTree.xml
+.env
+*.pem
+*.key
+*.pfx

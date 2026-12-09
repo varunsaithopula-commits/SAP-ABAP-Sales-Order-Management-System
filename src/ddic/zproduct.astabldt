@@ -1,0 +1,20 @@
+@EndUserText.label : 'Product Master'
+@AbapCatalog.enhancement.category : #NOT_EXTENSIBLE
+@AbapCatalog.tableCategory : #TRANSPARENT
+@AbapCatalog.deliveryClass : #A
+@AbapCatalog.dataMaintenance : #ALLOWED
+define table zproduct {
+
+  key client        : abap.clnt not null;
+  key product_id    : zde_prod_id not null;
+  product_name      : zde_prod_name;
+  description       : zde_prod_desc;
+  @Semantics.amount.currencyCode : 'zproduct.currency'
+  unit_price        : zde_price;
+  currency          : waers;
+  @Semantics.quantity.unitOfMeasure : 'zproduct.unit'
+  stock_quantity    : zde_stock_qty;
+  unit              : meins;
+  created_on        : zde_created_on;
+
+}
