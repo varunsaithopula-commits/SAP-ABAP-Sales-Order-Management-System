@@ -206,9 +206,6 @@ Follow the step-by-step activation order in [docs/installation-guide.md](docs/in
 
 ---
 
-## Screenshots
-
-No screenshots have been added yet. Capture screenshots from your Eclipse ADT and SAP GUI sessions, save them under [screenshots/](screenshots/), and link them here.
 
 ---
 
